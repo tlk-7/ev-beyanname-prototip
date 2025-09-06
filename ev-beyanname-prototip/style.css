@@ -1,0 +1,518 @@
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background:#f0f6ff; /* soft blue background */
+  color:#0f172a;
+}
+.container { max-width: 980px; margin: 24px auto; padding: 16px; position: relative; }
+.card {
+  background:#fff;
+  border:1px solid #dbeafe;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(37,99,235,.1);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.card h2 {
+  background:#2563eb; color:#fff;
+  margin:0; padding:12px 16px; font-size:18px;
+}
+.grid { display: grid; grid-template-columns: 240px 1fr; }
+.row { display: contents; }
+.label { background:#eff6ff; border-top:1px solid #dbeafe; padding:10px 12px; font-weight:600; }
+.input { border-top:1px solid #dbeafe; padding:8px 10px; }
+.input input, .input textarea, .input select {
+  width:100%; padding:10px 12px;
+  border:1px solid #bfdbfe; border-radius:8px;
+  font-size:14px; background:#fff;
+}
+.small { font-size: 12px; opacity:.8; }
+
+.section-actions { display:flex; gap:8px; align-items:center; padding:12px 16px; border-top:1px dashed #dbeafe; }
+.btn {
+  border:1px solid #2563eb; background:#2563eb; color:#fff;
+  padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+}
+.btn.secondary { background:#fff; color:#2563eb; }
+
+/* Mükellef kartları */
+.mukellef-list { padding: 8px 16px 0; display: grid; gap: 12px; }
+.mukellef-card { border:1px solid #dbeafe; border-radius:10px; padding:12px; background:#f9fbff; }
+.mukellef-card .grid { grid-template-columns: 200px 1fr; }
+.mukellef-card .title { font-weight:700; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+.badge { background:#dbeafe; color:#1e3a8a; padding:2px 8px; border-radius:999px; font-size:12px; }
+
+/* Step navigation buttons at bottom of each section */
+.pager { display:flex; justify-content:space-between; padding:16px; }
+.pager .btn { min-width:100px; }
+
+/* Step indicators top-right */
+.steps {
+  position: absolute; top: -8px; right: 16px;
+  display:flex; gap:12px; font-size:14px; font-weight:600;
+}
+.steps .step { color:#1e40af; opacity:.6; }
+.steps .step.active { color:#2563eb; opacity:1; border-bottom:2px solid #2563eb; padding-bottom:2px; }
+
+/* Print tweaks */
+@media print {
+  body { background:#fff; }
+  .btn, .section-actions, .pager, .steps { display:none !important; }
+  .card { box-shadow:none; border-color:#000; }
+  .label, .input { border-color:#000; }
+  .card h2 { background:#000; color:#fff; }
+}
+
+
+/* Step indicator */
+.step-indicator {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #111;
+  z-index: 100;
+}
+
+/* Slide container */
+.steps-wrapper {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  width: 200%; /* for 2 steps */
+}
+.section {
+  min-width: 100%;
+  flex-shrink: 0;
+  padding-top: 50px; /* leave space for indicator */
+}
+.section.inactive { display: block; } /* maintain block for slide, visibility via transform */
+
+/* Pager buttons */
+.pager-btn {
+  position: fixed;
+  bottom: 16px;
+  z-index: 90;
+  border: 1px solid;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.pager-left { left: 16px; background:#fff; color:#0f172a; border-color:#0f172a; }
+.pager-right { right: 16px; background:#2563eb; color:#fff; border-color:#2563eb; }
+.pager-btn[disabled] { opacity:.45; cursor:not-allowed; }
+
+@media print {
+  .pager-btn, .step-indicator { display:none !important; }
+  .section { min-width: 100%; }
+  .steps-wrapper { transform:none !important; }
+}
+
+
+/* Step indicator (top-center) */
+.step-indicator {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: .6px;
+  padding: 12px 8px;
+  background: #ffffffcc;
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 22px;
+}
+.step-indicator span { display:inline-block; }
+.step-indicator .muted { font-weight:700; opacity:.65; margin-left:8px; }
+
+/* Horizontal slider */
+.slider { position: relative; width: 100%; overflow: hidden; }
+.slides { display: flex; transition: transform 400ms ease; width: 100%; }
+.slide { min-width: 100%; }
+.slide .container { max-width: 980px; margin: 24px auto; padding: 16px; }
+
+/* Pager buttons */
+.pager-btn { position: fixed; bottom: 16px; z-index: 70; border: 1px solid #0f172a; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.pager-left { left: 16px; }
+.pager-right { right: 16px; border-color:#2563eb; background:#2563eb; } /* BLUE next */
+.pager-btn[disabled] { opacity:.45; cursor:not-allowed; }
+
+@media print {
+  .pager-btn, .step-indicator { display:none !important; }
+}
+
+
+/* --- Fix: true full-viewport centered step indicator --- */
+.step-indicator {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;                     /* span full viewport width */
+  margin-left: calc(50% - 50vw);    /* pull out of container to full-bleed */
+  display: flex;
+  justify-content: center;          /* hard center */
+  align-items: center;
+  text-align: center;
+}
+
+
+/* --- Robust Centering Fix for Step Indicator --- */
+.step-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+}
+
+
+/* --- Centering fix v2: fixed full-width, hard-centered --- */
+.step-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 14px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 900;
+  font-size: 26px;
+  text-transform: uppercase;
+  background: #ffffffcc;
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+.slider { margin-top: 64px; } /* push content below fixed bar */
+
+
+/* --- Hotfix: reset old full-bleed offset and enforce centering --- */
+.step-indicator {
+  margin-left: 0 !important;
+  width: 100% !important;
+  text-align: center !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+
+/* --- FINAL FIX: perfectly centered step indicator --- */
+.step-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  text-transform: uppercase;
+  z-index: 1000;
+  border-bottom: 1px solid #ccc;
+}
+.slider {
+  margin-top: 60px; /* push content below bar */
+}
+
+
+/* ===== FINAL CENTERING OVERRIDE ===== */
+.step-indicator {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 60px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  background: #ffffff !important;
+  color: #111 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  z-index: 1000 !important;
+  font-weight: 900 !important;
+  font-size: 28px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .6px !important;
+}
+/* push content below the fixed header */
+.slider { margin-top: 60px !important; }
+
+
+/* === FINAL FIX: enforce true centering === */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.step-indicator {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 60px !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #fff !important;
+  color: #111 !important;
+  font-weight: 900 !important;
+  font-size: 28px !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid #ccc !important;
+  z-index: 2000 !important;
+}
+
+.slider {
+  margin-top: 60px !important;
+}
+
+
+/* === ULTIMATE CENTERING: center the element itself === */
+.step-indicator {
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;  /* hard center */
+  width: max-content !important;           /* shrink to content so true center is visible */
+  max-width: 100vw !important;
+  padding: 14px 24px !important;
+  margin: 0 !important;
+  text-align: center !important;
+  background: #fff !important;
+  color: #111 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  z-index: 3000 !important;
+  font-weight: 900 !important;
+  font-size: 28px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .6px !important;
+}
+
+/* push content below header height */
+.slider { margin-top: 60px !important; }
+
+
+/* Step indicator styling with active/inactive */
+.step-indicator {
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  padding: 14px 24px !important;
+  display: flex !important;
+  gap: 12px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #fff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  z-index: 3000 !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase !important;
+}
+
+.step-indicator .step {
+  opacity: 0.5;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+.step-indicator .step.active {
+  opacity: 1;
+  color: #2563eb;
+}
+.step-indicator .sep {
+  opacity: 0.6;
+}
+
+
+/* Step indicator highlight */
+.step-indicator {
+  background: #111 !important;
+  color: #e5e7eb !important;
+  border: 1px solid #222 !important;
+  border-radius: 8px;
+}
+.step-indicator .step {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 900;
+}
+.step-indicator .sep {
+  padding: 0 8px;
+  opacity: .6;
+}
+.step-indicator .active { color: #fff; background: #2563eb; }   /* bright */
+.step-indicator .inactive { color: #cbd5e1; background: transparent; opacity: .9; }
+
+
+/* Fixed bottom navigation buttons (robust) */
+.pager-btn {
+  position: fixed !important;
+  bottom: max(16px, env(safe-area-inset-bottom) + 8px) !important;
+  z-index: 4000 !important;
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+.pager-left { left: 16px !important; }
+.pager-right { right: 16px !important; }
+
+
+/* Bottom navigation bar */
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: #111;
+  border-top: 1px solid #222;
+  z-index: 5000;
+}
+.navbar button {
+  flex: 1;
+  margin: 0 8px;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+#btn-prev { background:#374151; color:#fff; border:none; }
+#btn-next { background:#2563eb; color:#fff; border:none; }
+#btn-prev:disabled, #btn-next:disabled { opacity:0.5; cursor:not-allowed; }
+
+/* Bottom buttons: pin to bottom-left/bottom-right exactly */
+.pager-btn { bottom: 16px !important; }  /* override any previous rules */
+
+/* Step styles: ensure inactive always looks dimmer */
+.step-indicator .step { transition: background-color .2s ease, color .2s ease, opacity .2s ease; }
+.step-indicator .step.active { background: #2563eb !important; color: #fff !important; opacity: 1 !important; }
+.step-indicator .step.inactive { background: transparent !important; color: #cbd5e1 !important; opacity: .85 !important; }
+
+
+/* Smaller step indicator */
+.step-indicator {
+  font-size: 20px !important;
+  height: 50px !important;
+}
+
+/* Smaller pager buttons */
+.pager-btn {
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+}
+
+/* Section actions styling */
+.section-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.section-actions .note { font-size: 13px; opacity: .85; }
+
+/* Size adjustments per request */
+.step-indicator {
+  height: 52px !important;
+  font-size: 20px !important;
+  padding: 8px 16px !important;
+}
+.slider { margin-top: 56px !important; }
+
+.pager-btn {
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  bottom: 14px !important;
+}
+
+/* Non-clickable helper text near + button */
+.note { font-size: 12px; opacity:.85; }
+.note, .note * { pointer-events: none; user-select: none; }
+
+/* Force smaller step indicator */
+.step-indicator {
+  height: 44px !important;
+  font-size: 16px !important;
+  padding: 6px 12px !important;
+}
+.slider { margin-top: 50px !important; }
+
+/* Smaller pager buttons */
+.pager-btn {
+  padding: 6px 10px !important;
+  font-size: 11px !important;
+  bottom: 12px !important;
+}
+
+/* Stronger downsizing */
+.step-indicator {
+  height: 48px !important;
+  font-size: 18px !important;
+  padding: 6px 12px !important;
+}
+.slider { margin-top: 50px !important; }
+
+.pager-btn {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  bottom: 12px !important;
+}
+
+/* === Force smaller step indicator and pager buttons === */
+div.step-indicator {
+  font-size: 16px !important;
+  height: 44px !important;
+  line-height: 1.2 !important;
+}
+div.step-indicator .step {
+  font-size: 16px !important;
+}
+
+button.pager-btn {
+  font-size: 11px !important;
+  padding: 5px 9px !important;
+}
+
+/* FINAL SIZE OVERRIDES */
+body .step-indicator {
+  height: 44px !important;
+  font-size: 16px !important;
+  padding: 4px 10px !important;
+}
+body .step-indicator .step { font-size: 16px !important; }
+body .slider { margin-top: 48px !important; }
+
+body .pager-btn {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  bottom: 12px !important;
+}
+
+/* Clickability hardening */
+.pager-btn { z-index: 9999 !important; pointer-events: auto !important; }
+#btn-add-first, [data-role="add-muk"] { pointer-events: auto !important; }

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emlak Beyan – Prototip 1</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Top center step indicator -->
+  <div id="step-indicator" class="step-indicator"><span id="s1" class="step active">1. ADIM</span><span class="sep"> / </span><span id="s2" class="step inactive">2. ADIM</span><span class="sep"> / </span><span id="s3" class="step inactive">3. ADIM</span></div>
+
+  <!-- Horizontal slider -->
+  <div class="slider">
+    <div id="slides" class="slides">
+      <!-- SLIDE 1 -->
+      <div class="slide">
+        <div class="container">
+          <!-- Ölenin / Miras Bırakanın Bilgileri -->
+          <section class="card">
+            <h2>ÖLENİN / MİRAS BIRAKANIN BİLGİLERİ</h2>
+            <div class="grid">
+              <div class="row">
+                <div class="label">ADI SOYADI</div>
+                <div class="input"><input name="olen_adsoyad" placeholder="ADI SOYADI"/></div>
+              </div>
+              <div class="row">
+                <div class="label">T.C. Kimlik No</div>
+                <div class="input"><input name="olen_tc" placeholder="T.C. Kimlik No"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Ölüm Tarihi (Yılı)</div>
+                <div class="input"><input name="olen_olum_yil" placeholder="YYYY"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Öldüğü İl</div>
+                <div class="input"><input name="olen_il" placeholder="İl"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Öldüğü İlçe</div>
+                <div class="input"><input name="olen_ilce" placeholder="İlçe"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Adresi</div>
+                <div class="input"><textarea name="olen_adres" placeholder="Adresi"></textarea></div>
+              </div>
+              <div class="row">
+                <div class="label">Ölenin Baba Adı</div>
+                <div class="input"><input name="olen_baba" placeholder="Baba Adı"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Telefon No</div>
+                <div class="input"><input name="olen_tel" placeholder="05xx xxx xx xx"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Emlak Vergisi Sicil No</div>
+                <div class="input"><input name="olen_sicil" placeholder="Sicil No"/></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Belediye Başkanlığı Bilgileri -->
+          <section class="card">
+            <h2>BELEDİYE BAŞKANLIĞI BİLGİLERİ</h2>
+            <div class="grid">
+              <div class="row">
+                <div class="label">İl</div>
+                <div class="input"><input name="belediye_il"/></div>
+              </div>
+              <div class="row">
+                <div class="label">İlçe</div>
+                <div class="input"><input name="belediye_ilce"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Taşınmazların Yeri</div>
+                <div class="input"><textarea name="tas_yeri"></textarea></div>
+              </div>
+              <div class="row">
+                <div class="label">İlk İktisap</div>
+                <div class="input"><input name="ilk_iktisap" placeholder="Tarih / Şekil"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Değişiklik</div>
+                <div class="input"><input name="degisiklik" placeholder="Varsa değişiklik"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Bildirim Tarihi</div>
+                <div class="input"><input name="bildirim_tarih" type="date"/></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Vergi Dairesi Müdürlüğü Bilgileri -->
+          <section class="card">
+            <h2>VERGİ DAİRESİ MÜDÜRLÜĞÜ BİLGİLERİ</h2>
+            <div class="grid">
+              <div class="row">
+                <div class="label">Vergi Dairesi</div>
+                <div class="input"><input name="vergi_dairesi"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Veraset</div>
+                <div class="input"><input name="veraset"/></div>
+              </div>
+              <div class="row">
+                <div class="label">İvasız İntikaller</div>
+                <div class="input"><input name="ivasiz_intikal"/></div>
+              </div>
+              <div class="row">
+                <div class="label">Bildirim Tarihi</div>
+                <div class="input"><input name="bildirim_tarih_vd" type="date"/></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Mükellef (Mirasçı) Bilgileri -->
+          <section id="mukellef-section" class="card">
+            <h2>MÜKELLEF (MİRASÇI) BİLGİLERİ</h2>
+            <div class="section-actions" id="top-actions">
+              <div class="note">Mükellef Ekle</div>
+              <button id="btn-add-first" class="btn" aria-label="Mükellef Ekle" data-role="add-muk">+</button>
+            </div>
+            <div id="mukellef-list" class="mukellef-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 (placeholder) -->
+      <div class="slide">
+        <div class="container">
+          <section class="card">
+            <h2>2. KISIM – YENİ BÖLÜM</h2>
+            <div class="grid">
+              <div class="row">
+                <div class="label">Not</div>
+                <div class="input">
+                  <div class="small">Bu bölümü paylaşacağınız görsellere göre tasarlayacağım.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    
+      <!-- SLIDE 3 (placeholder) -->
+      <div class="slide">
+        <div class="container">
+          <section class="card">
+            <h2>3. KISIM – YENİ BÖLÜM</h2>
+            <div class="grid">
+              <div class="row">
+                <div class="label">Not</div>
+                <div class="input">
+                  <div class="small">Bu bölümü göndereceğiniz görsellere göre düzenleyeceğim.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+</div>
+  </div>
+
+  <!-- Fixed pager buttons -->
+  <div class="navbar"><button id="btn-prev">GERİ</button><button id="btn-next">İLERİ</button></div>
+
+  <script src="script.js?v=1757160062" defer></script>
+</body>
+</html>
